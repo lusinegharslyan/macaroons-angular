@@ -1,1 +1,103 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+@font-face {
+  font-family: GilroyRegular;
+  src: url("../public/fonts/gilroy-regular.ttf");
+}
+
+@font-face {
+  font-family: GilroyMedium;
+  src: url("../public/fonts/Gilroy-Medium.ttf");
+}
+
+@font-face {
+  font-family: GilroyBold;
+  src: url("../public/fonts/gilroy-bold.ttf");
+}
+
+@font-face {
+  font-family: GilroyExtraBold;
+  src: url("../public/fonts/gilroy-extrabold.ttf");
+}
+
+@font-face {
+  font-family: Tavolga;
+  src: url("../public/fonts/Ivan Petrov - Tavolga-Free.otf");
+}
+
+body {
+  font-family: GilroyRegular, sans-serif;
+  position: relative;
+}
+
+/*common-styles*/
+.container {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding-inline: 15px;
+}
+
+.btn {
+  cursor: pointer;
+  font-size: 18px;
+  color: $color-2;
+  font-family: GilroyBold, sans-serif;
+  border: none;
+  border-radius: 30px;
+  background-image: $bg-button;
+  transition: all .5s ease-in-out;
+  text-decoration: none;
+
+  &:hover {
+    box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
+  }
+}
+
+@media screen and (max-width: 1192px) {
+  .container {
+    max-width: 1192px;
+  }
+}
+
+@media screen and (max-width: 1045px) {
+  .container {
+    max-width: 1045px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .container {
+    max-width: 700px;
+  }
+}
+
+@media screen and (max-width: 645px) {
+  .container {
+    max-width: 645px;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .container {
+    max-width: 375px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .container {
+    max-width: 360px;
+  }
+}

@@ -1,0 +1,142 @@
+@use '../../../styles/variables' as *;
+/*block-1*/
+.header {
+  background-color: $color-1;
+  position: fixed;
+  border-bottom: 1px solid $color-2;
+  z-index: 999;
+  width: 100%;
+
+  .container {
+    @include flex-2;
+    padding-block: 36px 26px;
+
+    .menu {
+      ul {
+        width: 320px;
+        min-width: 320px;
+        list-style: none;
+        @include flex-2;
+
+        .menu-item {
+          border-bottom: 2px solid transparent;
+          transition: all 0.5s ease-in-out;
+
+          &:hover {
+            border-bottom: 2px solid $color-5;
+          }
+
+          a {
+            text-decoration: none;
+            font-size: 14px;
+            color: $color-6;
+            text-align: center;
+            font-family: GilroyMedium, sans-serif;
+          }
+        }
+      }
+    }
+
+    .contacts {
+      .phone {
+        border: none;
+        font-size: 16px;
+        font-family: GilroyBold, sans-serif;
+        color: $color-2;
+        @include flex-1;
+        background: transparent;
+      }
+    }
+
+    .menu-burger {
+      display: none;
+    }
+  }
+}
+
+.menu .close {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  /*blok-1*/
+  .header {
+    .container {
+      justify-content: start;
+      padding-top: 38px;
+
+      .logo {
+        margin-right: 100px;
+      }
+
+      .contacts {
+        display: none;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 700px) {
+  /*blok-1*/
+  .header {
+    .container {
+      justify-content: space-between;
+    }
+  }
+}
+
+@media screen and (max-width: 645px) {
+  /*blok-1*/
+  .menu {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    top: 0;
+    left: 0;
+    background: #000000c9;
+
+    ul {
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 0 auto;
+      gap: 20px;
+
+      .menu-item {
+        &:hover {
+          border-bottom: 2px solid #ffefef;
+        }
+
+        a {
+          color: #ffefef;
+          font-size: 22px;
+        }
+      }
+    }
+
+  }
+
+  .menu-burger {
+    display: block !important;
+    cursor: pointer;
+  }
+
+  .menu.open {
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+  }
+
+  .menu .close {
+    cursor: pointer;
+    display: block;
+    width: 30px;
+    height: 30px;
+    fill: #ffefef;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+  }
+}

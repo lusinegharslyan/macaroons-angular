@@ -1,0 +1,101 @@
+@use '../../../styles/variables' as *;
+/*block-6*/
+.footer {
+  background-color: $color-1;
+
+  .container {
+    padding-top: 73px;
+    padding-bottom: 62px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    position: relative;
+
+    .instagram {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      img {
+        width: 35px;
+        height: 35px;
+      }
+
+      a {
+        text-decoration: none;
+        font-size: 16px;
+        font-family: GilroyBold, sans-serif;
+        color: $color-2;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        align-items: center;
+      }
+
+    }
+
+    .contacts {
+      text-align: end;
+
+      span {
+        font-size: 16px;
+        font-family: GilroyBold, sans-serif;
+        color: $color-2;
+      }
+    }
+
+    .rights {
+      position: absolute;
+      top: 120px;
+      left: 15px;
+
+      span {
+        font-size: 12px;
+        font-family: GilroyRegular, sans-serif;
+        color: $color-6;
+      }
+    }
+  }
+
+}
+
+@media screen and (max-width: 768px) {
+  /*blok-6*/
+  .footer-logo {
+    align-items: flex-start;
+  }
+}
+
+@media screen and (max-width: 645px) {
+  /*blok-6*/
+  .footer {
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      gap: 34px;
+
+      .contacts {
+        order: 2;
+      }
+
+      .instagram {
+        order: 3;
+      }
+
+      .rights {
+        position: relative;
+        top: 0;
+        left: 0;
+        order: 4;
+      }
+
+      .footer-logo {
+        order: 1;
+      }
+    }
+  }
+}

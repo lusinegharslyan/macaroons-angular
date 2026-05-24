@@ -1,0 +1,27 @@
+$color-1: rgb(248, 192, 200);
+$color-2: rgb(250, 242, 242);
+$color-4: rgb(51, 25, 7);
+$color-5: rgb(130, 19, 40);
+$color-6: rgb(119, 11, 29);
+$color-7: rgb(18, 10, 6);
+$color-8: rgb(241, 153, 166);
+$border-1: 2px solid $color-2;
+$bg-button: linear-gradient(90deg, $color-6 0%, rgb(215, 72, 92) 100%);
+
+@mixin flex-1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin input-text {
+  font-size: 15px;
+  font-family: GilroyBold, sans-serif;
+  color: $color-6;
+}

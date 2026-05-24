@@ -1,12 +1,111 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {Component} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {Advantage} from './types/advantage.type';
+import {Product} from './types/product.type';
+import {Header} from './components/header/header';
+import {Footer} from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule, FormsModule, Header, Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('macaroons-angular');
+  protected readonly title: string = 'Macaroons';
+  public showPresent: boolean = true;
+  public showLoader: boolean = false;
+  public clearErrorMessagesAndStyles: boolean = true;
+  public showConfirmationMessage: boolean = false;
+  public product: string = '';
+  public phone: string = '';
+  public name: string = '';
+  public advantagesList: Advantage[] = [
+    {
+      title: "Лучшие продукты",
+      text: "Мы честно готовим макаруны только из натуральных и качественных продуктов. Мы не используем консерванты, ароматизаторы и красители."
+    },
+    {
+      title: "Много вкусов",
+      text: "Наша задача – предоставить вам широкое разнообразие вкусов. Вы удивитесь, но у нас более 70 вкусов пироженок."
+    },
+    {
+      title: "Бисквитное тесто",
+      text: "Все пирожные готовятся на бисквитном тесте с качественным сливочным маслом 82,5%. В составе нет маргарина и дрожжей!"
+    },
+    {
+      title: "Честный продукт",
+      text: "Вкус, качество и безопасность наших пирогов подтверждена декларацией о соответствии, которую мы получили 22.06.2016 г"
+    },
+  ];
+
+  productsList: Product[] = [
+    {
+      imageName: "product-1.png",
+      name: "Макарун с малиной",
+      quantity: 1,
+      price: 1.70,
+    },
+    {
+      imageName: "product-2.png",
+      name: "Макарун с манго",
+      quantity: 1,
+      price: 1.70,
+    },
+    {
+      imageName: "product-3.png",
+      name: "Пирог с ванилью",
+      quantity: 1,
+      price: 1.70,
+    },
+    {
+      imageName: "product-4.png",
+      name: "Пирог с фисташками",
+      quantity: 1,
+      price: 1.70,
+    },
+  ];
+
+  public submitOrder(): void {
+    this.clearErrorMessagesAndStyles = true;
+    let isValid: boolean = true;
+    if (!this.product) {
+      isValid = false;
+      this.clearErrorMessagesAndStyles = false;
+    }
+    if (!this.name) {
+      isValid = false;
+      this.clearErrorMessagesAndStyles = false;
+    }
+    if (!this.phone) {
+      isValid = false;
+      this.clearErrorMessagesAndStyles = false;
+    }
+    if (isValid) {
+      const data = {
+        product: this.product,
+        name: this.name,
+        phone: this.phone,
+      }
+      this.showLoader = true;
+
+      setTimeout(() => {
+        this.showLoader = false;
+        this.showConfirmationMessage = true;
+        this.product = '';
+        this.name = '';
+        this.phone = '';
+      }, 3000)
+
+      setTimeout(() => {
+        this.showConfirmationMessage = false;
+      }, 7000)
+    }
+  }
+
+  public startOrder(productName: string): void {
+    this.product = productName;
+  }
+
 }
