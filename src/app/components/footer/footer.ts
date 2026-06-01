@@ -1,12 +1,16 @@
 import {Component} from '@angular/core';
+import {PhoneFormatPipe} from '../../pipes/phone-format-pipe';
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  imports: [PhoneFormatPipe],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
 export class Footer {
   public instagramLink = 'https://instagram.com';
-  public phoneNumber: string = "+375 (29) 368-98-68";
+  public phoneNumber: string = "375293689868";
+
+  constructor() {
+  }
 }

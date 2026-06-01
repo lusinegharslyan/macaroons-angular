@@ -1,0 +1,20 @@
+<div class="product-item">
+  <div class="item-image">
+    <img [src]="'/images/'+ product.imageName" alt="Macaroon">
+  </div>
+  <div class="item-info">
+    <div class="item-name">{{ product.name }}</div>
+    <div class="item-bottom-panel">
+      <div class="item-details">
+        <div class="item-quantity">{{ product.quantity }} шт.</div>
+        <div class="item-price">{{ product.price | currency:'RUB':'руб.':'1.2-2':'ru' }}</div>
+      </div>
+      <div class="item-action">
+        <a href="#order" class="btn"
+           appButtonEffect [appButtonEffectDefaultBgImage]="'var(--bg-button)'"
+           [appButtonEffectHoverBgImage]="'var(--bg-button-hover)'"
+           (click)="onOrderProductClick(product)">Заказать</a>
+      </div>
+    </div>
+  </div>
+</div>

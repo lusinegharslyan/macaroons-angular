@@ -1,15 +1,16 @@
 import {Component} from '@angular/core';
 import {MenuItem} from '../../types/menu-item.type';
 import {CommonModule} from '@angular/common';
+import {PhoneFormatPipe} from '../../pipes/phone-format-pipe';
 
 @Component({
   selector: 'app-header',
-  imports: [CommonModule],
+  imports: [CommonModule, PhoneFormatPipe],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })
 export class Header {
-  public phoneNumber: string = "+375 (29) 368-98-68";
+  public phoneNumber: string = "375293689868";
   public showMenu: boolean = false;
   public menuItems: MenuItem[] = [
     {
@@ -25,6 +26,9 @@ export class Header {
       link: "order"
     },
   ];
+
+  constructor() {
+  }
 
   public openOrCloseMenu(action: boolean): void {
     this.showMenu = action;

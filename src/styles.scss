@@ -38,6 +38,10 @@ body {
 }
 
 /*common-styles*/
+:root {
+  --bg-button: linear-gradient(90deg,rgb(119, 11, 29) 0%, rgb(215, 72, 92) 100%);
+  --bg-button-hover: linear-gradient(90deg,rgb(150, 20, 40) 0%,rgb(235, 100, 120) 100% );
+}
 .container {
   max-width: 1170px;
   margin: 0 auto;
@@ -51,13 +55,14 @@ body {
   font-family: GilroyBold, sans-serif;
   border: none;
   border-radius: 30px;
-  background-image: $bg-button;
+  background-image: var(--bg-button);
   transition: all .5s ease-in-out;
   text-decoration: none;
+  background-color: green;
 
-  &:hover {
-    box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
-  }
+  //&:hover {
+  //  box-shadow: 0 5px 9px 1px rgba(130, 19, 40, 0.5);
+  //}
 }
 
 @media screen and (max-width: 1192px) {

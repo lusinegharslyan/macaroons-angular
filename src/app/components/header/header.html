@@ -27,7 +27,7 @@
       </ul>
     </nav>
     <div class="contacts">
-      <button class="phone">{{ phoneNumber }}</button>
+      <button class="phone">{{ phoneNumber | phoneFormat }}</button>
     </div>
     <div class="menu-burger" id="menu-burger" (click)="openOrCloseMenu(true)">
       <img src="/images/menu-burger.png" alt="menu-burger">

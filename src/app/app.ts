@@ -1,24 +1,30 @@
-import {Component} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {Advantage} from './types/advantage.type';
 import {Product} from './types/product.type';
 import {Header} from './components/header/header';
 import {Footer} from './components/footer/footer';
+import {ProductService} from './services/product.service';
+import {AdvantageItem} from './components/advantage/advantage-item';
+import {ProductItem} from './components/product/product-item';
+import {CartService} from './services/cart.service';
+import {ButtonEffect} from './directives/button-effect';
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule, Header, Footer],
+  imports: [CommonModule, FormsModule, Header, Footer, AdvantageItem, ProductItem, ButtonEffect],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
+  providers: [ProductService]
 })
-export class App {
+export class App implements OnInit {
   protected readonly title: string = 'Macaroons';
   public showPresent: boolean = true;
   public showLoader: boolean = false;
   public clearErrorMessagesAndStyles: boolean = true;
   public showConfirmationMessage: boolean = false;
-  public product: string = '';
+  public productName: string = '';
   public phone: string = '';
   public name: string = '';
   public advantagesList: Advantage[] = [
@@ -40,37 +46,20 @@ export class App {
     },
   ];
 
-  productsList: Product[] = [
-    {
-      imageName: "product-1.png",
-      name: "Макарун с малиной",
-      quantity: 1,
-      price: 1.70,
-    },
-    {
-      imageName: "product-2.png",
-      name: "Макарун с манго",
-      quantity: 1,
-      price: 1.70,
-    },
-    {
-      imageName: "product-3.png",
-      name: "Пирог с ванилью",
-      quantity: 1,
-      price: 1.70,
-    },
-    {
-      imageName: "product-4.png",
-      name: "Пирог с фисташками",
-      quantity: 1,
-      price: 1.70,
-    },
-  ];
+  productsList: Product[] = [];
+
+  constructor(private productService: ProductService,
+              public cartService: CartService) {
+  }
+
+  ngOnInit() {
+    this.productsList = this.productService.getProducts();
+  }
 
   public submitOrder(): void {
     this.clearErrorMessagesAndStyles = true;
     let isValid: boolean = true;
-    if (!this.product) {
+    if (!this.productName) {
       isValid = false;
       this.clearErrorMessagesAndStyles = false;
     }
@@ -84,7 +73,7 @@ export class App {
     }
     if (isValid) {
       const data = {
-        product: this.product,
+        product: this.productName,
         name: this.name,
         phone: this.phone,
       }
@@ -93,7 +82,7 @@ export class App {
       setTimeout(() => {
         this.showLoader = false;
         this.showConfirmationMessage = true;
-        this.product = '';
+        this.productName = '';
         this.name = '';
         this.phone = '';
       }, 3000)
@@ -104,8 +93,10 @@ export class App {
     }
   }
 
-  public startOrder(productName: string): void {
-    this.product = productName;
+  public onOrderClick(product: Product): void {
+    this.productName = product.name;
+    this.cartService.addToCart(product.price);
+    alert(this.productName + " добавлен в корзину!")
   }
 
 }

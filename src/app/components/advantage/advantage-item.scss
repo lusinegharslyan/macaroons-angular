@@ -1,0 +1,102 @@
+@use '../../../styles/variables' as *;
+
+.list-item {
+  &:hover .item-number {
+    background-color: $color-1;
+    color: $color-5;
+  }
+
+  .item-number {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    border-radius: 50%;
+    background-color: $color-5;
+    color: $color-2;
+    width: 70px;
+    height: 70px;
+    font-size: 60px;
+    font-family: GilroyExtraBold, sans-serif;
+    transition: all .5s ease-in-out;
+    line-height: 0.75;
+    margin-bottom: 13px;
+
+  }
+
+  .item-info {
+    .item-title {
+      font-size: 20px;
+      font-family: GilroyExtraBold, sans-serif;
+      color: $color-4;
+      margin-bottom: 23px;
+    }
+
+    .item-text {
+      font-size: 15px;
+      font-family: GilroyMedium, sans-serif;
+      color: $color-4;
+      line-height: 1.333;
+      width: 220px;
+    }
+  }
+}
+
+@media screen and (max-width: 1045px) {
+  .list-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 295px;
+
+    .item-info {
+      .item-title {
+        text-align: center;
+      }
+
+      .item-text {
+        text-align: center;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .list-item {
+    width: 225px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .list-item {
+    width: 205px;
+  }
+}
+
+@media screen and (max-width: 463px) {
+  .item-info {
+    .item-title {
+      font-size: 18px;
+    }
+
+    .item-text {
+      width: 150px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .list-item {
+    width: 125px;
+
+    .item-title {
+      font-size: 14px;
+    }
+
+    .item-text {
+      width: 125px;
+      font-size: 12px;
+    }
+  }
+}
